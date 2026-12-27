@@ -10,6 +10,16 @@
       window.location.replace("loading.html");
     }
   </script>
+  <script>
+    /* replays the entrance each time this screen is returned to */
+    addEventListener("pagereveal", (e) => {
+      if (!e.viewTransition) return;
+      const root = document.documentElement;
+      root.classList.remove("entering");
+      void root.offsetWidth;
+      root.classList.add("entering");
+    });
+  </script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/header.css">
   <link rel="stylesheet" href="components/tabbar.css">

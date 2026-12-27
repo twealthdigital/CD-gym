@@ -19,20 +19,20 @@ document.getElementById("backBtn").addEventListener("click", () => {
 
 const sheet = document.querySelector(".sheet");
 const heroBox = document.querySelector(".hero_box");
+const topBar = document.querySelector(".top");
 
-/* panel starts where the picture ends, so nothing covers it */
 function fit() {
   sheet.style.minHeight = "";
-  hero.style.maxHeight = "";
   const screen = document.querySelector(".screen").clientHeight;
-  const room = screen - heroBox.offsetTop - sheet.offsetHeight;
-  /* short phones shrink the picture instead of cutting it */
-  hero.style.maxHeight = `${room}px`;
-  hero.style.width = "auto";
-  hero.style.maxWidth = "100%";
-  sheet.style.minHeight = `${screen - heroBox.offsetTop - hero.offsetHeight}px`;
+  const head = topBar.offsetHeight - 10;
+  const room = screen - head - hero.offsetHeight;
+  /* short pictures: the panel rises to meet them. long ones run underneath it */
+  const short = room >= sheet.offsetHeight;
+  heroBox.style.paddingTop = `${head}px`;
+  heroBox.style.paddingBottom = `${short ? 0 : sheet.offsetHeight - 30}px`;
+  if (short) sheet.style.minHeight = `${room}px`;
 }
 
-hero.decode().then(fit, fit);
+fit();
 hero.addEventListener("load", fit);
 window.addEventListener("resize", fit);

@@ -198,8 +198,6 @@ html, body.home {
   object-fit: cover;
 }
 
-/* drop the glass panel at once, its blur lingered over this screen */
-::view-transition-group(sheet) { display: none; }
 
 /* lightning behind the headline */
 .hero_bolt {
@@ -240,3 +238,27 @@ html, body.home {
   0%, 80% { border-radius: 30px; }
   100% { border-radius: 24px 0 0 24px; }
 }
+
+/* panel slides down and header lifts away, without carrying their blur along */
+::view-transition-group(sheet),
+::view-transition-group(topbar) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+::view-transition-old(sheet) { animation: sheet_out 0.55s cubic-bezier(0.5, 0, 0.3, 1) both; mix-blend-mode: normal; }
+::view-transition-old(topbar) { animation: top_out 0.35s ease both; }
+
+@keyframes sheet_out { to { transform: translateY(100%); } }
+@keyframes top_out { to { transform: translateY(-100%); opacity: 0; } }
+
+/* the home screen falls into place as the picture travels back */
+.entering :is(.header, .hero, .chips, .plan_head, .workout_info, .dots) {
+  animation: fall_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.entering .hero { animation-delay: 0.06s; }
+.entering .chips { animation-delay: 0.12s; }
+.entering :is(.plan_head, .workout_info, .dots) { animation-delay: 0.18s; }
+
+@keyframes fall_in { from { opacity: 0; transform: translateY(-28px); } }
