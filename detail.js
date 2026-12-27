@@ -20,15 +20,12 @@ document.getElementById("backBtn").addEventListener("click", () => {
 
 const sheet = document.querySelector(".sheet");
 const heroBox = document.querySelector(".hero_box");
-const topBar = document.querySelector(".top");
 
 function fit() {
   const screen = document.querySelector(".screen").clientHeight;
-  const head = topBar.offsetHeight - 10;
-  /* the picture always reaches behind the rounded corners of the panel */
+  /* the picture starts at the very top, behind the header, and always reaches behind the panel corners */
   const tuck = 40;
-  hero.style.minHeight = `${screen - head - sheet.offsetHeight + tuck}px`;
-  heroBox.style.paddingTop = `${head}px`;
+  hero.style.minHeight = `${screen - sheet.offsetHeight + tuck}px`;
   heroBox.style.paddingBottom = `${sheet.offsetHeight - tuck}px`;
 }
 

@@ -15,7 +15,12 @@ html, body.detail {
   padding: calc(max(env(safe-area-inset-top), 54px) + 12px) 22px 0;
 }
 
-.top h1 { font-size: 18px; font-weight: 700; }
+.top h1 {
+  font-size: 18px;
+  font-weight: 700;
+  /* stays readable on dark pictures */
+  text-shadow: 0 0 6px #fff, 0 0 10px #fff, 0 0 16px #fff, 0 0 22px #fff;
+}
 
 .round_btn {
   display: grid;
