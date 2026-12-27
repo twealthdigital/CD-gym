@@ -1,0 +1,23 @@
+html, body.home {
+  background: #eef2f9;
+  color: #10131c;
+}
+
+/* soft blue light so the glass has something to bend */
+.home .screen {
+  background:
+    radial-gradient(circle at 22% 92%, rgba(61, 184, 255, 0.45), transparent 22%),
+    radial-gradient(circle at 80% 86%, rgba(22, 104, 255, 0.35), transparent 24%),
+    linear-gradient(#f7f9fd, #eaeff8);
+}
+
+/* picks up where the expanding button left off */
+.reveal {
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  pointer-events: none;
+  animation: reveal 0.5s ease forwards;
+}
+
+@keyframes reveal { to { opacity: 0; visibility: hidden; } }

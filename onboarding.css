@@ -87,3 +87,23 @@ p {
 
 /* matches the zoom at the end of the video so the switch is smooth */
 .media { transform: scale(1.08); }
+
+.expander {
+  position: fixed;
+  z-index: 10;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--blue_light), var(--blue));
+  transition: transform 0.65s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.expander::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  opacity: 0;
+  transition: opacity 0.65s;
+}
+
+.expander.grow::after { opacity: 1; }

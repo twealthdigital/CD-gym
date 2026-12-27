@@ -1,0 +1,32 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(20px + env(safe-area-inset-top)) 22px 0;
+}
+
+.user { display: flex; align-items: center; gap: 12px; }
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #fff, 0 6px 16px rgba(22, 104, 255, 0.25);
+}
+
+.user_name { font-size: 18px; font-weight: 700; }
+
+.pro_badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(22, 104, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(22, 104, 255, 0.1);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pro_badge svg { color: var(--blue); }

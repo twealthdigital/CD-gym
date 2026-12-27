@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2f9">
+  <title>Home</title>
+  <script>
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      window.location.replace("loading.html");
+    }
+  </script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components/header.css">
+  <link rel="stylesheet" href="components/tabbar.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+<body class="home">
+  <main class="screen">
+    <header class="header" data-header></header>
+    <nav class="tabbar" data-tabbar aria-label="Main menu"></nav>
+  </main>
+  <div class="reveal"></div>
+
+  <script src="components/header.js"></script>
+  <script src="components/tabbar.js"></script>
+</body>
+</html>
