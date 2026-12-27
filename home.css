@@ -171,3 +171,18 @@ html, body.home {
 
 /* keeps the Pro badge above the aura */
 .home .header { position: relative; z-index: 1; }
+
+/* the picture travels between screens instead of snapping */
+@view-transition { navigation: auto; }
+
+::view-transition-group(hero) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
+}
+
+::view-transition-old(hero),
+::view-transition-new(hero) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

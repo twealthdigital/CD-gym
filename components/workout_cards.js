@@ -88,7 +88,16 @@ window.addEventListener("pointerup", (e) => {
 /* tapping a card opens its details; a swipe does not */
 let pressX = 0;
 function openWorkout(card) {
-  if (card) window.location.href = `detail.html?id=${card.dataset.id}`;
+  if (!card) return;
+  nameHero(card);
+  sessionStorage.setItem("lastWorkout", card.dataset.id);
+  window.location.href = `detail.html?id=${card.dataset.id}`;
+}
+
+/* only one picture on the screen may carry the shared name */
+function nameHero(card) {
+  viewport.querySelectorAll(".workout img").forEach((img) => { img.style.viewTransitionName = ""; });
+  if (card) card.querySelector("img").style.viewTransitionName = "hero";
 }
 viewport.addEventListener("pointerdown", (e) => { pressX = e.clientX; });
 viewport.addEventListener("click", (e) => {
@@ -99,3 +108,6 @@ viewport.addEventListener("keydown", (e) => {
 });
 
 filterPlan("all", 0);
+
+/* coming back, the picture lands on the card it came from */
+nameHero(viewport.querySelector(`.workout[data-id="${sessionStorage.getItem("lastWorkout")}"]`));

@@ -16,3 +16,10 @@ document.getElementById("backBtn").addEventListener("click", () => {
   if (history.length > 1) history.back();
   else App.go("home.html#back");
 });
+
+const sheet = document.querySelector(".sheet");
+const heroBox = document.querySelector(".hero_box");
+/* 30px tucks under the rounded corners of the panel */
+const fit = () => { heroBox.style.bottom = `${sheet.offsetHeight - 30}px`; };
+fit();
+window.addEventListener("resize", fit);
