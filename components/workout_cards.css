@@ -85,3 +85,39 @@
   border-radius: 4px;
   background: var(--blue_light);
 }
+
+/* the carousel reaches the screen edges so shadows are not cut */
+.pages {
+  position: relative;
+  height: 404px;
+  margin: -12px -22px 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.page {
+  position: absolute;
+  inset: 12px 22px;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(22, 104, 255, 0.25);
+  cursor: pointer;
+  transition: width 0.35s ease, background-color 0.35s ease;
+}
+
+.dot.active {
+  width: 24px;
+  background: var(--blue);
+}

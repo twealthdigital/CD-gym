@@ -59,13 +59,65 @@ html, body.home {
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(20, 40, 90, 0.07);
   cursor: pointer;
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.2s ease 0.1s, box-shadow 0.3s ease;
 }
 
-.chip.active {
+/* blue drops in from the top */
+.chip {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   background: linear-gradient(145deg, var(--blue_light), var(--blue));
+  transform: translateY(-101%);
+  transition: transform 0.38s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.chip.active::before { transform: translateY(0); }
+
+.chip.active {
   color: #fff;
   box-shadow: 0 6px 16px rgba(22, 104, 255, 0.35);
+}
+
+.chip.struck { animation: zap 0.45s ease 0.08s; }
+
+@keyframes zap {
+  0%, 100% { filter: none; }
+  20% { filter: brightness(1.6) drop-shadow(0 0 10px var(--blue_light)); }
+  40% { filter: none; }
+  60% { filter: brightness(1.35) drop-shadow(0 0 8px var(--blue_light)); }
+}
+
+.bolt {
+  position: fixed;
+  z-index: 20;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px var(--blue_light)) drop-shadow(0 0 10px var(--blue));
+  animation: flicker 0.45s linear forwards;
+}
+
+.bolt polyline { stroke-dasharray: 1; animation: strike 0.16s ease-in forwards; }
+
+@keyframes strike {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes flicker {
+  0%, 35%, 55% { opacity: 1; }
+  45% { opacity: 0.2; }
+  100% { opacity: 0; }
 }
 
 /* content scrolls behind the glass bar */

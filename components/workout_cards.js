@@ -1,13 +1,24 @@
 const WORKOUTS = [
-  { tag: "Muscle", title: "Full Body Workout", time: "30 Minutes", image: "assets/card_fullbody.webp",
+  { group: "full", tag: "Muscle", title: "Full Body Workout", time: "30 Minutes", image: "assets/card_fullbody.webp",
     text: "Build Strength, Boost Endurance, And Challenge Every Muscle." },
-  { tag: "Cardio", title: "Pull Up Workout", time: "20 Minutes", image: "assets/card_cardio.webp",
-    text: "Build Back Strength, Improve Grip, And Raise Your Heart Rate." }
+  { group: "full", tag: "Strength", title: "Pull Up Workout", time: "20 Minutes", image: "assets/card_pullup.webp",
+    text: "Build Back Strength, Improve Grip, And Grow Bigger Arms." },
+  { group: "lower", tag: "Power", title: "Leg Power Workout", time: "25 Minutes", image: "assets/card_legs.webp",
+    text: "Squats, Lunges And Jumps For Stronger, Explosive Legs." },
+  { group: "lower", tag: "Agility", title: "Speed Agility Drill", time: "15 Minutes", image: "assets/card_agility.webp",
+    text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." }
 ];
 
-document.querySelector("[data-workouts]").innerHTML = WORKOUTS.map((w) => `
+const PER_PAGE = 2;
+const viewport = document.querySelector("[data-workouts]");
+const dots = document.querySelector("[data-dots]");
+let pages = [];
+let current = 0;
+
+function cardHTML(w) {
+  return `
 <article class="workout">
-  <img src="${w.image}" alt="Vegeta, ${w.title}">
+  <img src="${w.image}" alt="Vegeta, ${w.title}" draggable="false">
   <div class="workout_info">
     <span class="tag">${w.tag}</span>
     <h3>${w.title}</h3>
@@ -17,4 +28,65 @@ document.querySelector("[data-workouts]").innerHTML = WORKOUTS.map((w) => `
       ${w.time}
     </span>
   </div>
-</article>`).join('<span class="divider" aria-hidden="true"></span>');
+</article>`;
+}
+
+/* direction 1 slides in from the right, -1 from the left, 0 no movement */
+function showPage(index, direction) {
+  current = index;
+  viewport.querySelectorAll(".page.leaving").forEach((el) => el.remove());
+
+  const old = viewport.querySelector(".page");
+  const page = document.createElement("div");
+  page.className = "page";
+  page.innerHTML = pages[index].map(cardHTML).join('<span class="divider" aria-hidden="true"></span>');
+  viewport.appendChild(page);
+
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (old && direction && !calm) {
+    const timing = { duration: 480, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "both" };
+    old.classList.add("leaving");
+    old.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-110 * direction}%)` }], timing)
+      .onfinish = () => old.remove();
+    page.animate([{ transform: `translateX(${110 * direction}%)` }, { transform: "translateX(0)" }], timing);
+  } else if (old) {
+    old.remove();
+  }
+
+  dots.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
+    dot.setAttribute("aria-current", i === index);
+  });
+}
+
+function filterPlan(group, direction = 1) {
+  const list = WORKOUTS.filter((w) => group === "all" || w.group === group);
+  pages = [];
+  for (let i = 0; i < list.length; i += PER_PAGE) pages.push(list.slice(i, i + PER_PAGE));
+
+  dots.innerHTML = pages
+    .map((_, i) => `<button class="dot" type="button" aria-label="Page ${i + 1}"></button>`)
+    .join("");
+  dots.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      if (i !== current) showPage(i, i > current ? 1 : -1);
+    });
+  });
+
+  showPage(0, direction);
+}
+
+/* swipe between pages */
+let startX = null;
+viewport.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+viewport.addEventListener("pointercancel", () => { startX = null; });
+window.addEventListener("pointerup", (e) => {
+  if (startX === null) return;
+  const moved = e.clientX - startX;
+  startX = null;
+  if (Math.abs(moved) < 45) return;
+  const next = current + (moved < 0 ? 1 : -1);
+  if (next >= 0 && next < pages.length) showPage(next, moved < 0 ? 1 : -1);
+});
+
+filterPlan("all", 0);
