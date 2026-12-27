@@ -178,6 +178,7 @@ html, body.home {
 
 /* keeps the Pro badge above the aura */
 .home .header { position: relative; z-index: 1; }
+.home .top_fade { z-index: 5; }
 
 /* the picture travels between screens instead of snapping */
 @view-transition { navigation: auto; }

@@ -24,11 +24,13 @@
   <link rel="stylesheet" href="components/header.css">
   <link rel="stylesheet" href="components/tabbar.css">
   <link rel="stylesheet" href="components/workout_cards.css">
+  <link rel="stylesheet" href="components/top_fade.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home">
   <main class="screen">
-    <div class="scroll">
+    <div class="top_fade" aria-hidden="true"></div>
+    <div class="scroll" data-scroller>
     <header class="header" data-header></header>
 
     <section class="hero">
@@ -80,5 +82,6 @@
   <script src="components/workouts_data.js"></script>
   <script src="components/workout_cards.js"></script>
   <script src="home.js"></script>
+  <script src="components/top_fade.js"></script>
 </body>
 </html>

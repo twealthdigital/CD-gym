@@ -11,6 +11,7 @@
     }
   </script>
   <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components/top_fade.css">
   <link rel="stylesheet" href="detail.css">
   <link rel="stylesheet" href="components/roadmap.css">
 </head>
@@ -26,7 +27,8 @@
       </button>
     </header>
 
-    <div class="hero_box"><img id="heroImg" src="" alt=""></div>
+    <div class="top_fade" aria-hidden="true"></div>
+    <div class="hero_box" data-scroller><img id="heroImg" src="" alt=""></div>
 
     <section class="sheet">
       <span class="grip" aria-hidden="true"></span>
@@ -54,5 +56,6 @@
   <script src="components/workouts_data.js"></script>
   <script src="components/roadmap.js"></script>
   <script src="detail.js"></script>
+  <script src="components/top_fade.js"></script>
 </body>
 </html>

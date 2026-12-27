@@ -1,0 +1,27 @@
+/* soft bright fade at the top, only while the page is scrolled */
+.top_fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: calc(max(env(safe-area-inset-top), 54px) + 56px);
+  background: linear-gradient(
+    to bottom,
+    rgba(247, 249, 253, 0.98) 0%,
+    rgba(247, 249, 253, 0.92) 30%,
+    rgba(247, 249, 253, 0.72) 52%,
+    rgba(247, 249, 253, 0.42) 72%,
+    rgba(247, 249, 253, 0.15) 88%,
+    rgba(247, 249, 253, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  /* the mask fades the blur too, so there is no cut edge */
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top_fade.on { opacity: 1; }
