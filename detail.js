@@ -10,6 +10,7 @@ set("kcal", workout.kcal);
 
 const hero = document.getElementById("heroImg");
 hero.src = workout.hero;
+document.querySelector(".hero_box").style.setProperty("--art", `url("${workout.hero}")`);
 hero.alt = `Vegeta, ${workout.title}`;
 
 document.getElementById("backBtn").addEventListener("click", () => {

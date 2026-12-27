@@ -7,7 +7,7 @@ let current = 0;
 function cardHTML(w) {
   return `
 <article class="workout" data-id="${WORKOUTS.indexOf(w)}" role="link" tabindex="0">
-  <img src="${w.image}" alt="Vegeta, ${w.title}" draggable="false">
+  <img src="${w.hero}" alt="Vegeta, ${w.title}" draggable="false">
   <div class="workout_info">
     <span class="tag">${w.tag}</span>
     <h3>${w.title}</h3>

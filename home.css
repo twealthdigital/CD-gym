@@ -180,9 +180,16 @@ html, body.home {
   animation-timing-function: cubic-bezier(0.65, 0, 0.25, 1);
 }
 
-::view-transition-old(hero),
+/* no cross fade between the two copies, which looked like a blur */
+::view-transition-old(hero) { display: none; }
+
 ::view-transition-new(hero) {
+  animation: none;
+  mix-blend-mode: normal;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
+/* drop the glass panel at once, its blur lingered over this screen */
+::view-transition-group(sheet) { display: none; }
