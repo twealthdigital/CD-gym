@@ -3,36 +3,50 @@ html, body.detail {
   color: #10131c;
 }
 
-.top {
+/* back and menu float just above the panel */
+.float_nav {
   position: absolute;
-  inset: 0 0 auto;
-  z-index: 2;
-  view-transition-name: topbar;
-  padding-bottom: 14px !important;
+  z-index: 3;
+  right: 18px;
+  left: 18px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: calc(max(env(safe-area-inset-top), 54px) + 12px) 22px 0;
-}
-
-.top h1 {
-  font-size: 18px;
-  font-weight: 700;
-  /* stays readable on dark pictures */
-  text-shadow: 0 0 6px #fff, 0 0 10px #fff, 0 0 16px #fff, 0 0 22px #fff;
+  view-transition-name: topbar;
 }
 
 .round_btn {
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  border: 0;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: 50%;
-  background: #fff;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.3) 55%, rgba(255, 255, 255, 0.6));
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
   color: #10131c;
-  box-shadow: 0 6px 16px rgba(20, 40, 90, 0.1);
+  box-shadow:
+    inset 0 1px 2px #fff,
+    inset 0 -6px 12px rgba(255, 255, 255, 0.35),
+    0 8px 20px rgba(6, 12, 30, 0.28);
   cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.round_btn:active { transform: scale(0.92); }
+
+.refract .round_btn { backdrop-filter: url(#liquid) blur(4px) saturate(190%); }
+
+.category {
+  align-self: flex-start;
+  margin-bottom: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, var(--blue_light), var(--blue));
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
 }
 
 /* the picture scrolls under the glass header and panel; JS sets the padding */
@@ -179,8 +193,6 @@ html, body.detail {
 ::view-transition-new(topbar) { animation: top_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 ::view-transition-new(sheet) { animation: sheet_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-@keyframes top_in { from { transform: translateY(-100%); opacity: 0; } }
+@keyframes top_in { from { transform: translateY(40px); opacity: 0; } }
 @keyframes sheet_in { from { transform: translateY(100%); } }
 
-/* taller here so the title stays readable over the picture */
-.detail .top_fade { height: calc(max(env(safe-area-inset-top), 54px) + 100px); }
