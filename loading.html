@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04060f">
+  <title>Loading</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="loading.css">
+  <link rel="preload" as="image" href="assets/vegeta_last.jpg">
+</head>
+<body>
+  <main class="screen">
+    <video class="media loading_video" id="loadingVideo" src="assets/vegeta_fast.mp4"
+      poster="assets/vegeta_first.jpg" autoplay muted playsinline preload="auto"></video>
+  </main>
+
+  <script src="main.js"></script>
+  <script src="loading.js"></script>
+</body>
+</html>

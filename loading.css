@@ -1,0 +1,9 @@
+/* slow zoom adds to the feeling of speed */
+.loading_video {
+  animation: rush 2.3s ease-in forwards;
+}
+
+@keyframes rush {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
