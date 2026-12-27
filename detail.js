@@ -23,15 +23,13 @@ const heroBox = document.querySelector(".hero_box");
 const topBar = document.querySelector(".top");
 
 function fit() {
-  sheet.style.minHeight = "";
   const screen = document.querySelector(".screen").clientHeight;
   const head = topBar.offsetHeight - 10;
-  const room = screen - head - hero.offsetHeight;
-  /* short pictures: the panel rises to meet them. long ones run underneath it */
-  const short = room >= sheet.offsetHeight;
+  /* the picture always reaches behind the rounded corners of the panel */
+  const tuck = 40;
+  hero.style.minHeight = `${screen - head - sheet.offsetHeight + tuck}px`;
   heroBox.style.paddingTop = `${head}px`;
-  heroBox.style.paddingBottom = `${short ? 0 : sheet.offsetHeight - 30}px`;
-  if (short) sheet.style.minHeight = `${room}px`;
+  heroBox.style.paddingBottom = `${sheet.offsetHeight - tuck}px`;
 }
 
 fit();

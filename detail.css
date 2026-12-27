@@ -44,6 +44,8 @@ html, body.detail {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: cover;
+  object-position: center top;
   view-transition-name: hero;
 }
 
