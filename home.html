@@ -18,11 +18,29 @@
 <body class="home">
   <main class="screen">
     <header class="header" data-header></header>
+
+    <section class="hero">
+      <h1>One Step Closer To <strong>Your Goal</strong></h1>
+
+      <div class="chips" role="group" aria-label="Workout filter">
+        <button class="chip active" type="button" aria-pressed="true">All Workouts</button>
+        <button class="chip" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M5 4c1 5 3 6 7 6s6-1 7-6M12 10v5l-4 6M12 15l4 6"/></svg>
+          Full Body
+        </button>
+        <button class="chip" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l1 18h-4l-2-11-2 11H6z"/></svg>
+          Lower Body
+        </button>
+      </div>
+    </section>
+
     <nav class="tabbar" data-tabbar aria-label="Main menu"></nav>
   </main>
   <div class="reveal"></div>
 
   <script src="components/header.js"></script>
   <script src="components/tabbar.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
