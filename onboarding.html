@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#04060f">
   <title>Welcome</title>
+  <script>
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      window.location.replace("loading.html");
+    }
+  </script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="onboarding.css">
 </head>
