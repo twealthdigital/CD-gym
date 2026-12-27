@@ -70,6 +70,13 @@ html, body.home {
   line-height: 1;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  /* stacked layers give the letters a solid edge */
+  text-shadow:
+    1px 1px 0 #a9d4ff,
+    2px 2px 0 #5b9cf5,
+    3px 3px 0 #1d55b8,
+    4px 4px 0 #0c2c6b,
+    5px 7px 10px rgba(0, 0, 0, 0.55);
   width: min-content;
   margin-top: 4px;
 }
@@ -193,3 +200,32 @@ html, body.home {
 
 /* drop the glass panel at once, its blur lingered over this screen */
 ::view-transition-group(sheet) { display: none; }
+
+/* lightning behind the headline */
+.hero_bolt {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linejoin: miter;
+  pointer-events: none;
+  filter: drop-shadow(0 0 3px #bfe8ff) drop-shadow(0 0 9px var(--blue_light));
+  animation: hero_flash 3.2s linear infinite;
+}
+
+.bolt_glow { stroke: rgba(61, 184, 255, 0.4); stroke-width: 6; }
+.bolt_core { stroke: #f2fbff; stroke-width: 1.8; }
+.bolt_fork { stroke: #bfe8ff; stroke-width: 1; }
+
+@keyframes hero_flash {
+  0%, 8%, 14%, 58%, 66%, 100% { opacity: 0.85; }
+  5% { opacity: 0.25; }
+  11% { opacity: 1; }
+  62% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero_bolt { animation: none; }
+}
