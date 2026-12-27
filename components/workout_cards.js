@@ -44,11 +44,18 @@ function showPage(index, direction) {
 
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (old && direction && !calm) {
-    const timing = { duration: 480, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "both" };
+    const away = viewport.offsetWidth;
+    /* top card leads, the divider and second card trail behind it */
+    const slide = (el, from, to) => [...el.children].map((child, i) =>
+      child.animate(
+        [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+        { duration: 480, delay: i * 75, easing: "cubic-bezier(0.65, 0, 0.25, 1)", fill: "both" }
+      ));
+
     old.classList.add("leaving");
-    old.animate([{ transform: "translateX(0)" }, { transform: `translateX(${-110 * direction}%)` }], timing)
-      .onfinish = () => old.remove();
-    page.animate([{ transform: `translateX(${110 * direction}%)` }, { transform: "translateX(0)" }], timing);
+    const leaving = slide(old, 0, -away * direction);
+    leaving[leaving.length - 1].onfinish = () => old.remove();
+    slide(page, away * direction, 0);
   } else if (old) {
     old.remove();
   }
