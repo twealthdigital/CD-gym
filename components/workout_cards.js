@@ -1,14 +1,3 @@
-const WORKOUTS = [
-  { group: "full", tag: "Muscle", title: "Full Body Workout", time: "30 Minutes", image: "assets/card_fullbody.webp",
-    text: "Build Strength, Boost Endurance, And Challenge Every Muscle." },
-  { group: "full", tag: "Strength", title: "Pull Up Workout", time: "20 Minutes", image: "assets/card_pullup.webp",
-    text: "Build Back Strength, Improve Grip, And Grow Bigger Arms." },
-  { group: "lower", tag: "Power", title: "Leg Power Workout", time: "25 Minutes", image: "assets/card_legs.webp",
-    text: "Squats, Lunges And Jumps For Stronger, Explosive Legs." },
-  { group: "lower", tag: "Agility", title: "Speed Agility Drill", time: "15 Minutes", image: "assets/card_agility.webp",
-    text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." }
-];
-
 const PER_PAGE = 2;
 const viewport = document.querySelector("[data-workouts]");
 const dots = document.querySelector("[data-dots]");
@@ -17,7 +6,7 @@ let current = 0;
 
 function cardHTML(w) {
   return `
-<article class="workout">
+<article class="workout" data-id="${WORKOUTS.indexOf(w)}" role="link" tabindex="0">
   <img src="${w.image}" alt="Vegeta, ${w.title}" draggable="false">
   <div class="workout_info">
     <span class="tag">${w.tag}</span>
@@ -94,6 +83,19 @@ window.addEventListener("pointerup", (e) => {
   if (Math.abs(moved) < 45) return;
   const next = current + (moved < 0 ? 1 : -1);
   if (next >= 0 && next < pages.length) showPage(next, moved < 0 ? 1 : -1);
+});
+
+/* tapping a card opens its details; a swipe does not */
+let pressX = 0;
+function openWorkout(card) {
+  if (card) window.location.href = `detail.html?id=${card.dataset.id}`;
+}
+viewport.addEventListener("pointerdown", (e) => { pressX = e.clientX; });
+viewport.addEventListener("click", (e) => {
+  if (Math.abs(e.clientX - pressX) < 10) openWorkout(e.target.closest(".workout"));
+});
+viewport.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") openWorkout(e.target.closest(".workout"));
 });
 
 filterPlan("all", 0);

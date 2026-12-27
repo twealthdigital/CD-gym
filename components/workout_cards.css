@@ -19,6 +19,7 @@
 }
 
 .workout {
+  cursor: pointer;
   display: flex;
   height: 180px;
   overflow: hidden;

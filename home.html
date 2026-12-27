@@ -50,9 +50,16 @@
     <nav class="tabbar" data-tabbar aria-label="Main menu"></nav>
   </main>
   <div class="reveal"></div>
+  <script>
+    /* no blue flash when coming back from another screen */
+    if (location.hash === "#back" || performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+      document.querySelector(".reveal").remove();
+    }
+  </script>
 
   <script src="components/header.js"></script>
   <script src="components/tabbar.js"></script>
+  <script src="components/workouts_data.js"></script>
   <script src="components/workout_cards.js"></script>
   <script src="home.js"></script>
 </body>
