@@ -7,6 +7,7 @@ set("title", workout.title);
 set("duration", workout.time.replace("Minutes", "Min"));
 set("about", `Designed For All Fitness Levels. ${workout.text}`);
 set("kcal", workout.kcal);
+renderRoadmap(document.getElementById("roadmap"), WORKOUTS.indexOf(workout));
 
 const hero = document.getElementById("heroImg");
 hero.src = workout.hero;
