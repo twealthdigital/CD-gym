@@ -15,7 +15,14 @@
   box-shadow: 0 0 0 2px #fff, 0 6px 16px rgba(22, 104, 255, 0.25);
 }
 
-.user_name { font-size: 18px; font-weight: 700; }
+.user_name { display: block; font-size: 18px; font-weight: 700; }
+
+.user_note {
+  display: block;
+  margin-top: 2px;
+  color: #6b7180;
+  font-size: 13px;
+}
 
 .pro_badge {
   display: flex;

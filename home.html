@@ -13,10 +13,12 @@
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/header.css">
   <link rel="stylesheet" href="components/tabbar.css">
+  <link rel="stylesheet" href="components/workout_cards.css">
   <link rel="stylesheet" href="home.css">
 </head>
 <body class="home">
   <main class="screen">
+    <div class="scroll">
     <header class="header" data-header></header>
 
     <section class="hero">
@@ -35,12 +37,22 @@
       </div>
     </section>
 
+    <section class="plan">
+      <div class="plan_head">
+        <h2>Your Plan</h2>
+        <button class="see_more" type="button">See More</button>
+      </div>
+      <div data-workouts></div>
+    </section>
+    </div>
+
     <nav class="tabbar" data-tabbar aria-label="Main menu"></nav>
   </main>
   <div class="reveal"></div>
 
   <script src="components/header.js"></script>
   <script src="components/tabbar.js"></script>
+  <script src="components/workout_cards.js"></script>
   <script src="home.js"></script>
 </body>
 </html>
