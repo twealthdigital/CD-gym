@@ -190,9 +190,15 @@ html, body.detail {
 .actions { margin-top: auto; padding-top: 18px; }
 
 /* header drops in and panel rises while the picture grows */
-::view-transition-new(topbar) { animation: top_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-new(topbar) { animation: nav_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 ::view-transition-new(sheet) { animation: sheet_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
-@keyframes top_in { from { transform: translateY(40px); opacity: 0; } }
+/* the buttons rise the same distance as the panel, so they move as one */
+@keyframes nav_in { from { transform: translateY(var(--rise, 400px)); } }
 @keyframes sheet_in { from { transform: translateY(100%); } }
 
+
+.moving :is(.sheet, .round_btn) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}

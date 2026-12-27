@@ -32,6 +32,7 @@ function fit() {
   hero.style.minHeight = `${screen - sheet.offsetHeight + tuck}px`;
   heroBox.style.paddingBottom = `${sheet.offsetHeight - tuck}px`;
   floatNav.style.bottom = `${sheet.offsetHeight + 12}px`;
+  document.documentElement.style.setProperty("--rise", `${sheet.offsetHeight}px`);
 }
 
 fit();

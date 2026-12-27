@@ -248,10 +248,10 @@ html, body.home {
 }
 
 ::view-transition-old(sheet) { animation: sheet_out 0.55s cubic-bezier(0.5, 0, 0.3, 1) both; mix-blend-mode: normal; }
-::view-transition-old(topbar) { animation: top_out 0.35s ease both; }
+::view-transition-old(topbar) { animation: nav_out 0.55s cubic-bezier(0.5, 0, 0.3, 1) both; }
 
 @keyframes sheet_out { to { transform: translateY(100%); } }
-@keyframes top_out { to { transform: translateY(40px); opacity: 0; } }
+@keyframes nav_out { to { transform: translateY(400px); } }
 
 /* the home screen falls into place as the picture travels back */
 .entering :is(.header, .hero, .chips, .plan_head, .workout_info, .dots) {

@@ -10,6 +10,15 @@
       window.location.replace("loading.html");
     }
   </script>
+  <script>
+    /* glass blur waits until the panel has landed, so it leaves no strip behind */
+    addEventListener("pagereveal", (e) => {
+      if (!e.viewTransition) return;
+      const root = document.documentElement;
+      root.classList.add("moving");
+      e.viewTransition.finished.finally(() => root.classList.remove("moving"));
+    });
+  </script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/top_fade.css">
   <link rel="stylesheet" href="detail.css">
