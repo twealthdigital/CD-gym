@@ -25,16 +25,16 @@ html, body.home {
 .hero {
   position: relative;
   isolation: isolate;
-  padding-top: 24px;
+  padding-top: 46px;
 }
 
 /* powering up behind the headline */
 .hero_vegeta {
   position: absolute;
   z-index: -1;
-  top: -10px;
-  right: -56px;
-  width: clamp(210px, 62vw, 250px);
+  top: 20px;
+  right: -40px;
+  width: clamp(180px, 54vw, 220px);
   pointer-events: none;
   opacity: 0.95;
   filter: drop-shadow(0 0 14px rgba(22, 104, 255, 0.55));
@@ -44,7 +44,7 @@ html, body.home {
 
 .hero h1 {
   padding: 0 22px;
-  font-size: clamp(26px, 7.6vw, 32px);
+  font-size: clamp(19px, 5.6vw, 23px);
   font-weight: 400;
   line-height: 1.18;
   text-shadow: 0 0 6px #f4f7fd, 0 0 12px #f4f7fd;
