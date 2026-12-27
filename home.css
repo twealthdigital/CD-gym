@@ -229,3 +229,14 @@ html, body.home {
 @media (prefers-reduced-motion: reduce) {
   .hero_bolt { animation: none; }
 }
+
+/* rounded while it travels, settles into shape on arrival */
+::view-transition-image-pair(hero) {
+  overflow: hidden;
+  animation: hero_round 0.55s ease both;
+}
+
+@keyframes hero_round {
+  0%, 80% { border-radius: 30px; }
+  100% { border-radius: 24px 0 0 24px; }
+}

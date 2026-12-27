@@ -27,33 +27,19 @@ html, body.detail {
   cursor: pointer;
 }
 
-/* header to glass panel; JS sets the exact bottom */
+/* the whole picture sits right under the header; JS sizes the panel to meet it */
 .hero_box {
   position: absolute;
-  inset: calc(max(env(safe-area-inset-top), 54px) + 70px) 0 240px;
+  inset: calc(max(env(safe-area-inset-top), 54px) + 74px) 0 auto;
   display: flex;
-  align-items: center;
   justify-content: center;
-  overflow: hidden;
 }
 
-/* soft blurred copy of the picture fills the top and bottom */
-.hero_box::before {
-  content: "";
-  position: absolute;
-  inset: -30px;
-  background: var(--art) center / cover;
-  filter: blur(16px);
-}
-
-/* the whole picture, nothing cut off */
 .hero_box img {
-  position: relative;
-  max-width: 100%;
-  max-height: 100%;
+  display: block;
+  width: 100%;
+  height: auto;
   view-transition-name: hero;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
 }
 
 /* dark glass panel */
@@ -163,3 +149,18 @@ html, body.detail {
   height: 100%;
   object-fit: cover;
 }
+
+/* rounded while it travels, settles into shape on arrival */
+::view-transition-image-pair(hero) {
+  overflow: hidden;
+  animation: hero_round 0.55s ease both;
+}
+
+@keyframes hero_round {
+  0%, 80% { border-radius: 30px; }
+  100% { border-radius: 0; }
+}
+
+/* buttons stay at the bottom of the taller panel */
+.sheet { display: flex; flex-direction: column; }
+.actions { margin-top: auto; padding-top: 18px; }

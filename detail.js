@@ -10,7 +10,6 @@ set("kcal", workout.kcal);
 
 const hero = document.getElementById("heroImg");
 hero.src = workout.hero;
-document.querySelector(".hero_box").style.setProperty("--art", `url("${workout.hero}")`);
 hero.alt = `Vegeta, ${workout.title}`;
 
 document.getElementById("backBtn").addEventListener("click", () => {
@@ -20,7 +19,20 @@ document.getElementById("backBtn").addEventListener("click", () => {
 
 const sheet = document.querySelector(".sheet");
 const heroBox = document.querySelector(".hero_box");
-/* 30px tucks under the rounded corners of the panel */
-const fit = () => { heroBox.style.bottom = `${sheet.offsetHeight - 30}px`; };
-fit();
+
+/* panel starts where the picture ends, so nothing covers it */
+function fit() {
+  sheet.style.minHeight = "";
+  hero.style.maxHeight = "";
+  const screen = document.querySelector(".screen").clientHeight;
+  const room = screen - heroBox.offsetTop - sheet.offsetHeight;
+  /* short phones shrink the picture instead of cutting it */
+  hero.style.maxHeight = `${room}px`;
+  hero.style.width = "auto";
+  hero.style.maxWidth = "100%";
+  sheet.style.minHeight = `${screen - heroBox.offsetTop - hero.offsetHeight}px`;
+}
+
+hero.decode().then(fit, fit);
+hero.addEventListener("load", fit);
 window.addEventListener("resize", fit);
