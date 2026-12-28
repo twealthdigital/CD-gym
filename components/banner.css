@@ -84,9 +84,9 @@
 .hero_proud {
   position: absolute;
   z-index: -1;
-  right: -28px;
-  bottom: 0;
-  height: 100%;
+  right: -40px;
+  top: 2px;
+  height: 122%;
   pointer-events: none;
   filter: drop-shadow(0 0 10px rgba(61, 184, 255, 0.5));
 }
