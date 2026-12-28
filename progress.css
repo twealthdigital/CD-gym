@@ -11,7 +11,7 @@ html, body.progress { background: #eef2f9; color: #10131c; }
 .scroll::-webkit-scrollbar { display: none; }
 .progress .top_fade { z-index: 5; }
 
-header { padding: max(env(safe-area-inset-top), 40px) 4px 0; }
+header { padding: calc(max(env(safe-area-inset-top), 40px) + 24px) 4px 0; }
 h1 { font-size: 26px; font-weight: 800; }
 
 .days { display: flex; gap: 6px; margin: 16px 0; }
@@ -99,3 +99,25 @@ h1 { font-size: 26px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { .heart path { animation: none; } }
 
 @view-transition { navigation: auto; }
+
+/* wellness arc from the design reference: thin line with a ring on top of a thick band, no card */
+.wellness { margin-top: 20px; padding: 0 4px; background: none; box-shadow: none; }
+.wellness .gauge { max-width: 310px; margin-top: 16px; }
+.wellness .fill { stroke-width: 4; }
+.wellness .knob { stroke-width: 3.5; }
+.wellness .band, .wellness .band_track { stroke-width: 30; }
+.wellness .band_track { stroke: #fff; }
+.wellness .band { stroke: url(#power); stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+/* tighter cards so the score clears the bottom bar */
+.days { margin: 12px 0; }
+.heart { height: 144px; }
+.heart p { margin-top: 14px; }
+.pair { margin-top: 10px; }
+.pair .card { padding: 14px; }
+.liquid { height: 52px; margin: 8px 0 4px; }
+.water button { margin-top: 4px; }
+.wellness { margin-top: 14px; }
+.wellness .gauge { max-width: 290px; margin-top: 8px; }
+.wellness .gauge p { bottom: 16px; }
+.wellness .gauge p strong { font-size: 30px; line-height: 1.1; }

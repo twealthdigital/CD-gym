@@ -10,6 +10,7 @@ document.querySelector("[data-challenge]")?.addEventListener("click", () => {
 (() => {
   const gauge = document.querySelector(".gauge");
   const fill = gauge.querySelector(".fill");
+  const band = gauge.querySelector(".band"); /* only the wellness meter has one */
   const knob = gauge.querySelector(".knob");
   const number = gauge.querySelector("[data-score]");
   const score = Number(number.dataset.score);
@@ -17,6 +18,7 @@ document.querySelector("[data-challenge]")?.addEventListener("click", () => {
   function draw(value) {
     const angle = Math.PI * (1 - value / 100);
     fill.style.strokeDashoffset = 100 - value;
+    if (band) band.style.strokeDashoffset = 100 - value;
     knob.setAttribute("cx", 120 + 100 * Math.cos(angle));
     knob.setAttribute("cy", 120 - 100 * Math.sin(angle));
     number.textContent = `${Math.round(value)}%`;
