@@ -217,3 +217,16 @@ h1 { font-size: 26px; font-weight: 800; }
 .boil { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 240 / 134; pointer-events: none; }
 .wellness .gauge p { bottom: 8px; }
 .wellness .gauge p strong { font-size: 34px; }
+
+/* Vegeta slides left at the same size so the missions get room */
+.hero_form { margin-left: -42px; }
+.hero_form span { left: calc(50% + 24px); }
+
+/* white only behind the checklist, melting away towards Vegeta */
+.missions {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0) 8%, rgba(255, 255, 255, 0.6) 34%, #fff 52%);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.missions_body { padding-left: 8px; }
