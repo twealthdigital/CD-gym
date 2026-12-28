@@ -10,7 +10,7 @@ const WORKOUTS = [
     text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." },
   { group: "lower", tag: "Speed", title: "Sprint Charge", time: "12 Minutes", image: "assets/magenta_sprint.webp", hero: "assets/magenta_sprint.webp", kcal: 170,
     text: "Short Explosive Sprints To Build Speed And Stamina." },
-  { group: "full", tag: "Core", title: "Thunder Core Workout", time: "18 Minutes", image: "assets/detail_core.webp", hero: "assets/detail_core.webp", kcal: 190,
+  { group: "full", tag: "Core", title: "Thunder Core Workout", time: "18 Minutes", image: "assets/magenta_core.webp", hero: "assets/magenta_core.webp", kcal: 190,
     text: "Planks, Twists And Carries For A Rock Solid Middle." },
   { group: "lower", tag: "Explosive", title: "Ground Slam Jumps", time: "20 Minutes", image: "assets/magenta_slam.webp", hero: "assets/magenta_slam.webp", kcal: 240,
     text: "Jump Squats And Hops That Put Power Into Your Legs." },
