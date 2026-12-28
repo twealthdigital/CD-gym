@@ -21,7 +21,12 @@ const ROADS = [
   [["jump", "3 Rounds", "Hops"], ["run", "6 Rounds", "Sprints"], ["clock", "45 Sec", "Rest"], ["squat", "3 Rounds", "Squats"]]
 ];
 
-function renderRoadmap(list, index) {
+function renderRoadmap(list, index, extraRounds = 0, extraRest = 0) {
+  /* the difficulty level adds or removes rounds and rest */
+  const adjust = (text) => text
+    .replace(/^(\d+) Rounds/, (_, n) => `${Number(n) + extraRounds} Rounds`)
+    .replace(/^(\d+) Sec/, (_, n) => `${Number(n) + extraRest} Sec`);
+
   const road = `
     <li class="road" aria-hidden="true">
       <svg viewBox="0 0 40 16" preserveAspectRatio="none">
@@ -33,7 +38,7 @@ function renderRoadmap(list, index) {
   list.innerHTML = ROADS[index].map(([figure, value, name], i) => `
     <li class="stop" style="--i:${i}">
       <span class="figure"><svg viewBox="0 0 40 40" aria-hidden="true">${FIGURES[figure]}</svg></span>
-      <strong>${value}</strong>
+      <strong>${adjust(value)}</strong>
       <small>${name}</small>
     </li>`).join(road);
 }
