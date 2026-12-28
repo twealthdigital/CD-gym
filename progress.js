@@ -10,7 +10,71 @@ const READINGS = [
 ];
 const GOAL = 3; /* litres */
 const days = document.querySelector(".days");
-const bars = document.querySelector(".bars");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* wavy liquid: two waves at different speeds, the level eases and sloshes when it changes */
+function liquid(id, back, front, cell, speed) {
+  const canvas = document.getElementById(id);
+  const ctx = canvas.getContext("2d");
+  let level = 0;
+  let goal = 0;
+  let slosh = 0;
+
+  function draw(time) {
+    const ratio = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * ratio)) {
+      canvas.width = Math.round(w * ratio);
+      canvas.height = Math.round(h * ratio);
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    level = still ? goal : level + (goal - level) * 0.05;
+    slosh = still ? 0 : slosh * 0.97;
+    const t = still ? 0 : (time / 1000) * speed;
+    const surface = h * (1 - level);
+
+    [[back, -t * 0.8, 1.6], [front, t, 0]].forEach(([colors, move, shift]) => {
+      const fill = ctx.createLinearGradient(0, surface, 0, h);
+      fill.addColorStop(0, colors[0]);
+      fill.addColorStop(1, colors[1]);
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w + 2; x += 2) {
+        const wave = Math.sin(x / 22 + move * 2.2 + shift) + 0.5 * Math.sin(x / 11 - move * 3 + shift);
+        ctx.lineTo(x, surface + wave * (3.5 + slosh));
+      }
+      ctx.lineTo(w, h);
+      ctx.fill();
+    });
+
+    /* blood cells drift with the flow, bubbles rise through water */
+    ctx.fillStyle = cell;
+    for (let i = 0; i < 7; i++) {
+      const x = (((i * 37 + t * 22 * (speed > 1 ? 1 : 0.15)) % (w + 12)) + w + 12) % (w + 12) - 6;
+      const depth = h - surface - 14;
+      if (depth <= 0) break;
+      const rise = speed > 1 ? (i * 13) % depth : depth - ((i * 17 + t * 18) % depth);
+      ctx.beginPath();
+      ctx.ellipse(x, surface + 10 + rise, speed > 1 ? 4.5 : 2.2, speed > 1 ? 3 : 2.2, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+  return (value) => {
+    slosh = Math.min(Math.abs(value - goal) * 14, 5);
+    goal = value;
+    if (still) requestAnimationFrame(draw);
+  };
+}
+
+const blood = liquid("blood", ["#f0606f", "#b3132b"], ["#e02a40", "#7d0618"], "rgba(255, 150, 160, 0.55)", 1.5);
+const water = liquid("water", ["#9fdcff", "#3db8ff"], ["#3db8ff", "#1668ff"], "rgba(255, 255, 255, 0.7)", 0.9);
 let selected = 6;
 
 const dates = READINGS.map((_, i) => {
@@ -31,14 +95,11 @@ function show() {
   document.getElementById("bpm").textContent = r.bpm;
   document.getElementById("pressure").textContent = r.pressure;
   document.getElementById("litres").textContent = litres.toFixed(2);
-  document.querySelector(".glass_fill span").style.height = `${Math.min(litres / GOAL, 1) * 100}%`;
-  [...bars.children].forEach((bar, i) => {
-    bar.style.height = `${READINGS[(selected + i + 1) % 7].pressure * 2 - 180}%`;
-  });
+  water(Math.min(litres / GOAL, 0.92));
+  blood(Math.min(Math.max((r.pressure - 90) / 50, 0.25), 0.85));
   [...days.children].forEach((b, i) => b.setAttribute("aria-pressed", i === selected));
 }
 
-bars.innerHTML = "<span></span>".repeat(7);
 dates.forEach((d, i) => {
   const button = document.createElement("button");
   button.type = "button";
