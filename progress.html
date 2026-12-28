@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="entering">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,16 @@
     if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
       window.location.replace("loading.html");
     }
+  </script>
+  <script>
+    /* replays the entrance each time this screen is returned to, like home */
+    addEventListener("pagereveal", (e) => {
+      if (!e.viewTransition) return;
+      const root = document.documentElement;
+      root.classList.remove("entering");
+      void root.offsetWidth;
+      root.classList.add("entering");
+    });
   </script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/tabbar.css">
@@ -58,6 +68,19 @@
             <circle class="knob" cx="20" cy="120" r="8"/>
           </svg>
           <p><strong data-score="84">0</strong><span>this week</span></p>
+        </div>
+      </article>
+
+      <article class="card missions">
+        <img src="assets/blue_fullbody.webp" alt="" aria-hidden="true">
+        <div class="missions_body">
+          <h2>Daily Missions</h2>
+          <p id="done" aria-live="polite"></p>
+          <div class="track"><span></span></div>
+          <button type="button" data-mission="workout">Finish a workout</button>
+          <button type="button" data-mission="stretch">Stretch 10 min</button>
+          <button type="button" data-mission="protein">Hit your protein</button>
+          <button type="button" data-mission="sleep">Sleep 8 hours</button>
         </div>
       </article>
     </div>

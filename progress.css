@@ -121,3 +121,66 @@ h1 { font-size: 26px; font-weight: 800; }
 .wellness .gauge { max-width: 290px; margin-top: 8px; }
 .wellness .gauge p { bottom: 16px; }
 .wellness .gauge p strong { font-size: 30px; line-height: 1.1; }
+
+/* daily missions: Vegeta on the left, checklist on the right */
+.missions { display: flex; margin-top: 18px; padding: 0; }
+.missions img {
+  width: 40%;
+  object-fit: cover;
+  object-position: 40% top;
+  align-self: stretch;
+  min-height: 0;
+  height: 290px;
+  -webkit-mask-image: linear-gradient(to right, #000 75%, transparent);
+  mask-image: linear-gradient(to right, #000 75%, transparent);
+}
+.missions_body { flex: 1; min-width: 0; padding: 16px 14px 14px 6px; }
+.track { height: 6px; margin: 8px 0 10px; overflow: hidden; border-radius: 6px; background: #e6ecf7; }
+.track span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, var(--blue_light), var(--blue));
+  transition: width 0.4s ease;
+}
+.missions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 0;
+  border: 0;
+  background: none;
+  color: #10131c;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.missions button::before {
+  content: "";
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(22, 104, 255, 0.35);
+  border-radius: 50%;
+  color: #fff;
+  font-size: 12px;
+}
+.missions button[aria-pressed="true"] { color: #6b7180; text-decoration: line-through; }
+.missions button[aria-pressed="true"]::before { content: "✓"; border-color: var(--blue); background: var(--blue); }
+
+/* same drop-in as the other screens */
+.entering :is(header, .days, .heart, .pair, .wellness, .missions) {
+  animation: fall_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.entering .days { animation-delay: 0.06s; }
+.entering .heart { animation-delay: 0.12s; }
+.entering .pair { animation-delay: 0.18s; }
+.entering :is(.wellness, .missions) { animation-delay: 0.24s; }
+@keyframes fall_in { from { opacity: 0; transform: translateY(-28px); } }
+@media (prefers-reduced-motion: reduce) {
+  .entering :is(header, .days, .heart, .pair, .wellness, .missions) { animation: none; }
+}

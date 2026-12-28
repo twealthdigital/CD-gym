@@ -10,6 +10,7 @@ const READINGS = [
 ];
 const GOAL = 3; /* litres */
 const days = document.querySelector(".days");
+const missions = [...document.querySelectorAll("[data-mission]")];
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* wavy liquid: two waves at different speeds, the level eases and sloshes when it changes */
@@ -89,7 +90,39 @@ function added() {
   try { return Number(localStorage.getItem(key())) || 0; } catch { return 0; }
 }
 
+/* ticked missions are remembered per date */
+const missionKey = () => `missions:${dates[selected].toDateString()}`;
+const ticked = {};
+function doneToday() {
+  const k = missionKey();
+  if (!ticked[k]) {
+    try { ticked[k] = JSON.parse(localStorage.getItem(k)) || []; } catch { ticked[k] = []; }
+  }
+  return ticked[k];
+}
+
+function showMissions() {
+  const done = doneToday();
+  missions.forEach((b) => b.setAttribute("aria-pressed", done.includes(b.dataset.mission)));
+  const count = missions.filter((b) => done.includes(b.dataset.mission)).length;
+  document.getElementById("done").textContent =
+    count === missions.length ? "All done. Proud of you." : `${count} of ${missions.length} complete`;
+  document.querySelector(".track span").style.width = `${(count / missions.length) * 100}%`;
+}
+
+missions.forEach((button) => {
+  button.addEventListener("click", () => {
+    const done = doneToday();
+    const at = done.indexOf(button.dataset.mission);
+    if (at < 0) done.push(button.dataset.mission);
+    else done.splice(at, 1);
+    try { localStorage.setItem(missionKey(), JSON.stringify(done)); } catch { /* kept for this visit only */ }
+    showMissions();
+  });
+});
+
 function show() {
+  showMissions();
   const r = READINGS[selected];
   const litres = r.water + added();
   document.getElementById("bpm").textContent = r.bpm;
