@@ -2,7 +2,6 @@ const id = Number(new URLSearchParams(location.search).get("id"));
 const workout = WORKOUTS[id] || WORKOUTS[0];
 const set = (el, text) => { document.getElementById(el).textContent = text; };
 
-set("category", `${workout.group === "full" ? "Full" : "Lower"} Body • ${workout.tag}`);
 set("title", workout.title);
 set("duration", workout.time.replace("Minutes", "Min"));
 set("about", `Designed For All Fitness Levels. ${workout.text}`);
@@ -37,4 +36,5 @@ function fit() {
 
 fit();
 hero.addEventListener("load", fit);
+document.fonts.ready.then(fit); /* the title can wrap once the font arrives */
 window.addEventListener("resize", fit);
