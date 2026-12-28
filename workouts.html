@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/tabbar.css">
   <link rel="stylesheet" href="components/top_fade.css">
+  <link rel="stylesheet" href="components/banner.css">
   <link rel="stylesheet" href="workouts.css">
 </head>
 <body class="workouts">
@@ -20,7 +21,17 @@
     <div class="top_fade" aria-hidden="true"></div>
     <div class="scroll" data-scroller>
       <header class="title">
-        <h1>Workout Plans</h1>
+        <section class="hero">
+          <svg class="hero_bolt" viewBox="0 0 422 196" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="bolt_glow" points="19,-4 34,12 41,13 45,36 61,39 72,45 69,56 73,66 56,69 45,79 55,95 76,94 84,101 108,97 128,103 126,118 134,130 128,143 130,156 115,167 123,180 121,184 140,200"/>
+          <polyline class="bolt_core" points="19,-4 34,12 41,13 45,36 61,39 72,45 69,56 73,66 56,69 45,79 55,95 76,94 84,101 108,97 128,103 126,118 134,130 128,143 130,156 115,167 123,180 121,184 140,200"/>
+          <polyline class="bolt_fork" points="45,36 30,46 33,53 17,64"/>
+          <polyline class="bolt_fork" points="84,101 90,116 81,121 88,138"/>
+          <polyline class="bolt_fork" points="130,156 148,161 151,170 168,176"/>
+        </svg>
+          <img class="hero_proud" src="assets/vegeta_proud.webp" alt="" aria-hidden="true">
+          <h1>Got the balls? <strong>Workout Plans</strong></h1>
+        </section>
         <p id="count"></p>
       </header>
 
