@@ -32,6 +32,7 @@
   width: 48%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   -webkit-mask-image: linear-gradient(to right, #000 75%, transparent);
   mask-image: linear-gradient(to right, #000 75%, transparent);
 }

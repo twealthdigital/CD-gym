@@ -133,6 +133,7 @@ html, body.home {
 ::view-transition-old(hero) { display: none; }
 
 ::view-transition-new(hero) {
+  object-position: center top;
   animation: none;
   mix-blend-mode: normal;
   width: 100%;

@@ -1,6 +1,6 @@
 /* shared by the home cards and the details screen */
 const WORKOUTS = [
-  { group: "full", tag: "Muscle", title: "Full Body Workout", time: "30 Minutes", image: "assets/card_fullbody.webp", hero: "assets/detail_fullbody.webp", kcal: 200,
+  { group: "full", tag: "Muscle", title: "Full Body Workout", time: "30 Minutes", image: "assets/blue_fullbody.webp", hero: "assets/blue_fullbody.webp", kcal: 200,
     text: "Build Strength, Boost Endurance, And Challenge Every Muscle." },
   { group: "full", tag: "Strength", title: "Pull Up Workout", time: "20 Minutes", image: "assets/card_pullup.webp", hero: "assets/detail_pullup.webp", kcal: 180,
     text: "Build Back Strength, Improve Grip, And Grow Bigger Arms." },
