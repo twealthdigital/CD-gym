@@ -12,7 +12,7 @@ const WORKOUTS = [
     text: "Short Explosive Sprints To Build Speed And Stamina." },
   { group: "full", tag: "Core", title: "Thunder Core Workout", time: "18 Minutes", image: "assets/magenta_core.webp", hero: "assets/magenta_core.webp", kcal: 190,
     text: "Planks, Twists And Carries For A Rock Solid Middle." },
-  { group: "lower", tag: "Explosive", title: "Ground Slam Jumps", time: "20 Minutes", image: "assets/detail_slam.webp", hero: "assets/detail_slam.webp", kcal: 240,
+  { group: "lower", tag: "Explosive", title: "Ground Slam Jumps", time: "20 Minutes", image: "assets/silver_slam.webp", hero: "assets/silver_slam.webp", kcal: 240,
     text: "Jump Squats And Hops That Put Power Into Your Legs." },
   { group: "full", tag: "Combat", title: "Power Punch Circuit", time: "22 Minutes", image: "assets/magenta_punch.webp", hero: "assets/magenta_punch.webp", kcal: 230,
     text: "Fast Punches And Presses For Arms, Shoulders And Cardio." },
