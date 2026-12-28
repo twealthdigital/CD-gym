@@ -1,5 +1,5 @@
 /* Final Form Challenge is the last workout in the shared list */
-document.querySelector("[data-challenge]").addEventListener("click", () => {
+document.querySelector("[data-challenge]")?.addEventListener("click", () => {
   /* no card picture should fly across, this button is not a card */
   document.querySelectorAll(".workout img").forEach((img) => { img.style.viewTransitionName = ""; });
   sessionStorage.removeItem("lastWorkout");

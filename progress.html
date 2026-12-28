@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2f9">
+  <title>My Progress</title>
+  <script>
+    if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+      window.location.replace("loading.html");
+    }
+  </script>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="components/tabbar.css">
+  <link rel="stylesheet" href="components/top_fade.css">
+  <link rel="stylesheet" href="components/challenge.css">
+  <link rel="stylesheet" href="progress.css">
+</head>
+<body class="progress">
+  <main class="screen">
+    <div class="top_fade" aria-hidden="true"></div>
+    <div class="scroll" data-scroller>
+      <header><h1>My Progress</h1></header>
+      <div class="days" role="group" aria-label="Day"></div>
+
+      <article class="card heart">
+        <h2>Heart Rate</h2>
+        <span class="status">Normal</span>
+        <p><strong id="bpm"></strong> Bpm</p>
+        <img src="assets/silver_agility.webp" alt="" aria-hidden="true">
+        <svg viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="100" d="M0 30h55l10-8 10 8h25l8-24 12 40 9-16h40l10-8 10 8h25l8-22 10 34 8-12h60"/>
+        </svg>
+      </article>
+
+      <div class="pair">
+        <article class="card">
+          <h2>Blood Pressure</h2>
+          <div class="bars" aria-hidden="true"></div>
+          <p><strong id="pressure"></strong> mmHg</p>
+        </article>
+        <article class="card water">
+          <h2>Water</h2>
+          <div class="glass_fill" aria-hidden="true"><span></span></div>
+          <p><strong id="litres"></strong> Liters</p>
+          <button type="button" id="drink">+ 250 ml</button>
+        </article>
+      </div>
+
+      <article class="meter">
+        <h2>Wellness Score</h2>
+        <div class="gauge">
+          <svg viewBox="0 0 240 134" aria-hidden="true">
+            <defs><linearGradient id="power" x1="0" x2="1"><stop stop-color="#3db8ff"/><stop offset="1" stop-color="#1668ff"/></linearGradient></defs>
+            <path class="ticks" d="M42 120a78 78 0 0 1 156 0"/>
+            <path class="track" d="M20 120a100 100 0 0 1 200 0"/>
+            <path class="fill" pathLength="100" d="M20 120a100 100 0 0 1 200 0"/>
+            <circle class="knob" cx="20" cy="120" r="10"/>
+          </svg>
+          <p><strong data-score="84">0</strong><span>this week</span></p>
+        </div>
+      </article>
+    </div>
+
+    <nav class="tabbar" data-tabbar data-active="1" aria-label="Main menu"></nav>
+  </main>
+
+  <script src="components/tabbar.js"></script>
+  <script src="components/challenge.js"></script>
+  <script src="progress.js"></script>
+  <script src="components/top_fade.js"></script>
+</body>
+</html>

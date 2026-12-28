@@ -1,6 +1,6 @@
 const TABS = [
   { name: "Home", page: "home.html#back", icon: '<path d="M12 3l9 8h-2.5v9h-4.5v-6h-4v6H5.500v-9H3z"/>' },
-  { name: "Plan", icon: '<path d="M7 2h2v3h6V2h2v3h2a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2zM5 10v10h14V10zm2 2h3v3H7zm4 0h3v3h-3zm4 0h2v3h-2zm-8 4h3v2H7zm4 0h3v2h-3z"/>' },
+  { name: "Progress", page: "progress.html", icon: '<path d="M7 2h2v3h6V2h2v3h2a2 2 0 012 2v13a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2zM5 10v10h14V10zm2 2h3v3H7zm4 0h3v3h-3zm4 0h2v3h-2zm-8 4h3v2H7zm4 0h3v2h-3z"/>' },
   { name: "Train", page: "workouts.html", icon: '<g transform="rotate(-45 12 12)"><rect x="1" y="9" width="2.500" height="6" rx="1"/><rect x="4.500" y="6" width="3.500" height="12" rx="1.500"/><rect x="7.500" y="10.700" width="9" height="2.600"/><rect x="16" y="6" width="3.500" height="12" rx="1.500"/><rect x="20.500" y="9" width="2.500" height="6" rx="1"/></g>' }
 ];
 
