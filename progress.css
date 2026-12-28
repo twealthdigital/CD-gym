@@ -123,17 +123,16 @@ h1 { font-size: 26px; font-weight: 800; }
 .wellness .gauge p strong { font-size: 30px; line-height: 1.1; }
 
 /* daily missions: Vegeta on the left, checklist on the right */
-.missions { display: flex; align-items: center; margin: 30px 0 26px; padding: 0; min-height: 260px; overflow: visible; }
-.hero_form { position: relative; flex-shrink: 0; width: 54%; align-self: stretch; }
-/* large cut-out standing on the bottom edge, spilling past the side of the card */
+.missions { display: flex; align-items: center; margin: 30px 0 26px; padding: 0; min-height: 250px; overflow: visible; }
+.hero_form { position: relative; flex-shrink: 0; width: 57%; align-self: stretch; }
+/* reaches the top and bottom edges of the card and pops out on the left; nothing is cropped */
 .hero_form img {
   position: absolute;
   left: -16px;
-  bottom: 22px;
+  top: 0;
   width: calc(100% + 16px);
-  height: calc(100% - 22px);
-  object-fit: contain;
-  object-position: center bottom;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
 }
 .hero_form img.power_up { animation: power_up 0.55s cubic-bezier(0.2, 1.5, 0.4, 1); }
@@ -161,7 +160,7 @@ h1 { font-size: 26px; font-weight: 800; }
 .hero_form img.power_up + span { animation: stamp 0.45s 0.2s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
 @keyframes stamp { from { opacity: 0; transform: translate(-50%, 50%) scale(1.8); } }
 @media (prefers-reduced-motion: reduce) { .hero_form img.power_up, .hero_form img.power_up + span { animation: none; } }
-.missions_body { flex: 1; min-width: 0; padding: 16px 14px 14px 6px; }
+.missions_body { flex: 1; min-width: 0; padding: 16px 10px 14px 4px; }
 .track { height: 6px; margin: 8px 0 10px; overflow: hidden; border-radius: 6px; background: #e6ecf7; }
 .track span {
   display: block;
@@ -211,3 +210,4 @@ h1 { font-size: 26px; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   .entering :is(header, .days, .heart, .pair, .wellness, .missions) { animation: none; }
 }
+.missions button { gap: 6px; font-size: 11px; }
