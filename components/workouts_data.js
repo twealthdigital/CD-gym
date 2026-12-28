@@ -6,7 +6,7 @@ const WORKOUTS = [
     text: "Build Back Strength, Improve Grip, And Grow Bigger Arms." },
   { group: "lower", tag: "Power", title: "Leg Power Workout", time: "25 Minutes", image: "assets/card_legs.webp", hero: "assets/detail_legs.webp", kcal: 260,
     text: "Squats, Lunges And Jumps For Stronger, Explosive Legs." },
-  { group: "lower", tag: "Agility", title: "Speed Agility Drill", time: "15 Minutes", image: "assets/card_agility.webp", hero: "assets/detail_agility.webp", kcal: 150,
+  { group: "lower", tag: "Agility", title: "Speed Agility Drill", time: "15 Minutes", image: "assets/silver_agility.webp", hero: "assets/silver_agility.webp", kcal: 150,
     text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." },
   { group: "lower", tag: "Speed", title: "Sprint Charge", time: "12 Minutes", image: "assets/detail_sprint.webp", hero: "assets/detail_sprint.webp", kcal: 170,
     text: "Short Explosive Sprints To Build Speed And Stamina." },
