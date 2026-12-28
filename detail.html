@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="components/top_fade.css">
   <link rel="stylesheet" href="detail.css">
   <link rel="stylesheet" href="components/roadmap.css">
+  <link rel="stylesheet" href="components/live_pills.css">
 </head>
 <body class="detail">
   <main class="screen">
@@ -57,8 +58,8 @@
       </div>
       <p id="about"></p>
       <div class="pills">
-        <span class="pill">🔥 <span id="kcal"></span> Kcal</span>
-        <span class="pill">Blood Pressure 🩸</span>
+        <span class="pill live fire"><canvas data-fire aria-hidden="true"></canvas><span class="pill_text"><span id="kcal"></span> Kcal</span></span>
+        <span class="pill live blood"><canvas data-blood aria-hidden="true"></canvas><span class="pill_text">Blood Pressure</span></span>
       </div>
       <ol class="roadmap" id="roadmap" aria-label="Workout road map"></ol>
       <div class="actions">
@@ -72,6 +73,7 @@
   <script src="components/workouts_data.js"></script>
   <script src="components/roadmap.js"></script>
   <script src="detail.js"></script>
+  <script src="components/live_pills.js"></script>
   <script src="components/top_fade.js"></script>
 </body>
 </html>

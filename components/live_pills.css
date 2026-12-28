@@ -1,0 +1,30 @@
+/* pills with something alive inside */
+.pill.live {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 124px;
+  padding: 0 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  isolation: isolate;
+}
+
+/* shown if the canvas cannot draw */
+.pill.fire { background: linear-gradient(to top, #ff7a00, #6b1500 55%, #1c0704); }
+.pill.blood { background: linear-gradient(to bottom, #2a0307, #a80f1d); }
+
+.live canvas {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.pill_text {
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000, 0 0 6px rgba(0, 0, 0, 0.9);
+}
