@@ -14,13 +14,14 @@ document.querySelector("[data-challenge]")?.addEventListener("click", () => {
   const knob = gauge.querySelector(".knob");
   const number = gauge.querySelector("[data-score]");
   const score = Number(number.dataset.score);
+  const radius = Number(knob.dataset.radius || 100);
 
   function draw(value) {
     const angle = Math.PI * (1 - value / 100);
     fill.style.strokeDashoffset = 100 - value;
     if (band) band.style.strokeDashoffset = 100 - value;
-    knob.setAttribute("cx", 120 + 100 * Math.cos(angle));
-    knob.setAttribute("cy", 120 - 100 * Math.sin(angle));
+    knob.setAttribute("cx", 120 + radius * Math.cos(angle));
+    knob.setAttribute("cy", 120 - radius * Math.sin(angle));
     number.textContent = `${Math.round(value)}%`;
   }
 
