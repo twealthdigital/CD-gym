@@ -124,6 +124,27 @@ td { padding: 12px 0; font-size: 13px; font-weight: 700; text-align: right; }
   object-fit: cover;
 }
 
+/* going back: the picture shrinks into its row while the panel and buttons leave, like home */
+::view-transition-image-pair(hero) {
+  overflow: hidden;
+  animation: hero_round 0.55s ease both;
+}
+@keyframes hero_round {
+  0%, 80% { border-radius: 30px; }
+  100% { border-radius: 16px; }
+}
+::view-transition-new(hero) { object-position: center top; }
+
+::view-transition-group(sheet),
+::view-transition-group(topbar) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+::view-transition-old(sheet) { animation: sheet_out 0.55s cubic-bezier(0.5, 0, 0.3, 1) both; mix-blend-mode: normal; }
+::view-transition-old(topbar) { animation: nav_out 0.55s cubic-bezier(0.5, 0, 0.3, 1) both; }
+@keyframes sheet_out { to { transform: translateY(100%); } }
+@keyframes nav_out { to { transform: translateY(400px); } }
+
 /* See More: home moves out to the left while this screen slides in */
 html:active-view-transition-type(slide)::view-transition-old(root),
 html:active-view-transition-type(slide)::view-transition-new(root) {

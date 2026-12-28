@@ -16,6 +16,11 @@
       const slide = sessionStorage.getItem("slideIn");
       sessionStorage.removeItem("slideIn");
       if (!e.viewTransition) return;
+      /* back from details: nothing drops in, the picture has to find its row */
+      if (document.documentElement.dataset.returned) {
+        document.documentElement.classList.remove("entering");
+        return;
+      }
       if (slide) e.viewTransition.types?.add("slide");
       const root = document.documentElement;
       root.classList.remove("entering");
