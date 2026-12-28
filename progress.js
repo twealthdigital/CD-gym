@@ -101,12 +101,32 @@ function doneToday() {
   return ticked[k];
 }
 
+/* Vegeta changes form as the missions get done */
+const FORMS = [
+  { from: 0, name: "Warming up", image: "assets/silver_slam.webp" },
+  { from: 2, name: "Powering up", image: "assets/magenta_core.webp" },
+  { from: 4, name: "Max power", image: "assets/purple_legs.webp" }
+];
+FORMS.forEach((f) => { new Image().src = f.image; });
+
+function transform(count) {
+  const next = FORMS.filter((f) => count >= f.from).pop();
+  const img = document.getElementById("form");
+  document.getElementById("formName").textContent = next.name;
+  if (img.getAttribute("src") === next.image) return;
+  img.src = next.image;
+  img.classList.remove("power_up");
+  void img.offsetWidth;
+  img.classList.add("power_up");
+}
+
 function showMissions() {
   const done = doneToday();
   missions.forEach((b) => b.setAttribute("aria-pressed", done.includes(b.dataset.mission)));
   const count = missions.filter((b) => done.includes(b.dataset.mission)).length;
   document.getElementById("done").textContent =
     count === missions.length ? "All done. Proud of you." : `${count} of ${missions.length} complete`;
+  transform(count);
   document.querySelector(".track span").style.width = `${(count / missions.length) * 100}%`;
 }
 
