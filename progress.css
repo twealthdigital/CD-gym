@@ -56,8 +56,8 @@ h1 { font-size: 26px; font-weight: 800; }
   top: 0;
   right: 0;
   height: 100%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
-  mask-image: linear-gradient(to right, transparent, #000 40%);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 30%);
+  mask-image: linear-gradient(to right, transparent, #000 30%);
 }
 .heart svg {
   position: absolute;
