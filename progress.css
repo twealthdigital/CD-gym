@@ -230,3 +230,26 @@ h1 { font-size: 26px; font-weight: 800; }
   backdrop-filter: none;
 }
 .missions_body { padding-left: 8px; }
+
+/* the title stays where it was, only Vegeta moved. Rugged black type */
+.hero_form span {
+  left: calc(50% + 42px);
+  color: #0b0d14;
+  text-shadow:
+    1px 1px 0 #fff,
+    2px 2px 0 #c9d4ea,
+    4px 6px 9px rgba(0, 0, 0, 0.3);
+}
+
+.missions_body h2,
+.missions_body p,
+.missions button {
+  color: #0b0d14;
+  font-family: "Rubik Dirt", Impact, sans-serif;
+  font-weight: 400;
+}
+
+.missions_body h2 { font-size: clamp(20px, 6vw, 25px); line-height: 1.1; }
+.missions_body p { font-size: 14px; }
+.missions button { font-size: clamp(13px, 3.8vw, 15px); }
+.missions button[aria-pressed="true"] { color: #4a4f5c; }
