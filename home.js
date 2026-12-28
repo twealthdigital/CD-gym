@@ -1,3 +1,7 @@
+document.querySelector(".see_more").addEventListener("click", () => {
+  window.location.href = "workouts.html";
+});
+
 const chips = [...document.querySelectorAll(".chip")];
 
 /* thin jagged line that flashes inside the button, top to bottom */
