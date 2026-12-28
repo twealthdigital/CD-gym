@@ -103,9 +103,9 @@ function doneToday() {
 
 /* Vegeta changes form as the missions get done */
 const FORMS = [
-  { from: 0, name: "Warming up", image: "assets/form_silver.webp" },
-  { from: 2, name: "Powering up", image: "assets/form_pink.webp" },
-  { from: 4, name: "Max power", image: "assets/form_purple.webp" }
+  { from: 0, name: "Warming up", image: "assets/form_pink.webp" },
+  { from: 2, name: "Powering up", image: "assets/form_silver.webp" },
+  { from: 4, name: "Max power", image: "assets/form_magenta.webp" }
 ];
 FORMS.forEach((f) => { new Image().src = f.image; });
 
