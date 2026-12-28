@@ -165,3 +165,82 @@ document.getElementById("drink").addEventListener("click", () => {
   show();
 });
 show();
+
+/* the wellness band is painted here: it boils inside and its end froths away into bubbles */
+(() => {
+  const canvas = document.querySelector(".boil");
+  const ctx = canvas.getContext("2d");
+  const band = document.querySelector(".wellness .band"); /* hidden, only carries the sweep */
+  const R = 72;
+  const W = 40;
+  const STOPS = [[191, 232, 255], [61, 184, 255], [22, 104, 255]];
+  const seed = (i, k) => (Math.sin(i * 127.1 + k * 311.7) * 43758.5453) % 1;
+  const rand = (i, k) => Math.abs(seed(i, k));
+  const color = (p, alpha) => { /* p runs 0 to 1 along the arc */
+    const [from, to, t] = p < 0.45 ? [STOPS[0], STOPS[1], p / 0.45] : [STOPS[1], STOPS[2], Math.min((p - 0.45) / 0.4, 1)];
+    return `rgba(${from.map((c, i) => Math.round(c + (to[i] - c) * t)).join(",")},${alpha})`;
+  };
+  const angle = (p) => Math.PI * (1 + p);
+  const point = (p, r) => [120 + r * Math.cos(angle(p)), 120 + r * Math.sin(angle(p))];
+  const dot = (p, r, size, fill) => {
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(...point(p, r), Math.max(size, 0), 0, Math.PI * 2);
+    ctx.fill();
+  };
+  const arc = (from, to, style) => {
+    ctx.strokeStyle = style;
+    ctx.beginPath();
+    ctx.arc(120, 120, R, angle(from), angle(to));
+    ctx.stroke();
+  };
+
+  function paint(now) {
+    const ratio = window.devicePixelRatio || 1;
+    const width = canvas.clientWidth;
+    const scale = width / 240;
+    if (canvas.width !== Math.round(width * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(width * ratio * 134 / 240);
+    }
+    ctx.setTransform(ratio * scale, 0, 0, ratio * scale, 0, 0);
+    ctx.clearRect(0, 0, 240, 134);
+
+    const t = still ? 0 : now / 1000;
+    const end = 1 - (parseFloat(band.style.strokeDashoffset || 100) / 100);
+    const fade = Math.min(0.16, end);
+    ctx.lineWidth = W;
+    arc(0, 1, "#fff");
+
+    /* one smooth sweep that melts to nothing, so there is no flat cut */
+    if (end > 0.02) {
+      const sweep = ctx.createConicGradient(Math.PI, 120, 120); /* half a turn is the whole arc */
+      const solid = end - fade;
+      [0, 0.45, 0.85].filter((p) => p < solid).forEach((p) => sweep.addColorStop(p / 2, color(p, 1)));
+      sweep.addColorStop(solid / 2, color(solid, 1));
+      sweep.addColorStop(end / 2, color(end, 0));
+      ctx.lineWidth = W;
+      arc(0, end, sweep);
+    }
+
+    if (end > 0.02) {
+      /* froth breaking off the leading edge */
+      for (let i = 0; i < 46; i++) {
+        const life = (t * (0.35 + rand(i, 1) * 0.5) + rand(i, 2)) % 1;
+        const p = end - fade * 0.8 + life * fade * 1.5;
+        const r = R + (rand(i, 3) - 0.5) * (W - 6) + Math.sin(t * 4 + i) * 2;
+        dot(p, r, (1.5 + rand(i, 4) * 4.5) * (1 - life * 0.6), color(Math.min(p, 1), (1 - life) * 0.9));
+      }
+      /* bubbles boiling inside the band: swell, rise outwards, pop */
+      for (let i = 0; i < 34; i++) {
+        const life = (t * (0.3 + rand(i, 5) * 0.6) + rand(i, 6)) % 1;
+        const p = rand(i, 7) * (end - fade) + 0.02;
+        const r = R - W / 2 + 4 + life * (W - 8);
+        const size = (1 + rand(i, 8) * 2.6) * Math.sin(life * Math.PI);
+        dot(p, r + Math.sin(t * 5 + i) * 0.8, size, `rgba(255,255,255,${0.75 * (1 - life * 0.5)})`);
+      }
+    }
+    requestAnimationFrame(paint);
+  }
+  requestAnimationFrame(paint);
+})();

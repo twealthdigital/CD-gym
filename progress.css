@@ -211,3 +211,10 @@ h1 { font-size: 26px; font-weight: 800; }
   .entering :is(header, .days, .heart, .pair, .wellness, .missions) { animation: none; }
 }
 .missions button { gap: 6px; font-size: 11px; }
+
+/* bigger arc; the thick band is drawn on the canvas so it can boil */
+.wellness .gauge { max-width: 350px; }
+.wellness .band, .wellness .band_track { display: none; }
+.boil { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 240 / 134; pointer-events: none; }
+.wellness .gauge p { bottom: 8px; }
+.wellness .gauge p strong { font-size: 34px; }
