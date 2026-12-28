@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="entering">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,19 @@
     if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
       window.location.replace("loading.html");
     }
+  </script>
+  <script>
+    /* replays the entrance each time this screen is returned to, like home */
+    addEventListener("pagereveal", (e) => {
+      const slide = sessionStorage.getItem("slideIn");
+      sessionStorage.removeItem("slideIn");
+      if (!e.viewTransition) return;
+      if (slide) e.viewTransition.types?.add("slide");
+      const root = document.documentElement;
+      root.classList.remove("entering");
+      void root.offsetWidth;
+      root.classList.add("entering");
+    });
   </script>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="components/tabbar.css">

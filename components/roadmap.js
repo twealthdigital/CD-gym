@@ -18,7 +18,12 @@ const ROADS = [
   [["run", "5 Min", "Warm Up"], ["press", "4 Rounds", "Press"], ["clock", "60 Sec", "Rest"], ["carry", "3 Rounds", "Carry"]],
   [["run", "5 Min", "Warm Up"], ["pullup", "4 Rounds", "Pull Ups"], ["clock", "90 Sec", "Rest"], ["carry", "3 Rounds", "Carry"]],
   [["run", "5 Min", "Warm Up"], ["squat", "4 Rounds", "Squats"], ["clock", "90 Sec", "Rest"], ["carry", "3 Rounds", "Lunges"]],
-  [["jump", "3 Rounds", "Hops"], ["run", "6 Rounds", "Sprints"], ["clock", "45 Sec", "Rest"], ["squat", "3 Rounds", "Squats"]]
+  [["jump", "3 Rounds", "Hops"], ["run", "6 Rounds", "Sprints"], ["clock", "45 Sec", "Rest"], ["squat", "3 Rounds", "Squats"]],
+  [["run", "5 Min", "Warm Up"], ["run", "8 Rounds", "Sprints"], ["clock", "30 Sec", "Rest"], ["jump", "3 Rounds", "Hops"]],
+  [["run", "5 Min", "Warm Up"], ["carry", "4 Rounds", "Carry"], ["clock", "45 Sec", "Rest"], ["squat", "3 Rounds", "Squats"]],
+  [["run", "5 Min", "Warm Up"], ["jump", "4 Rounds", "Jumps"], ["clock", "60 Sec", "Rest"], ["squat", "4 Rounds", "Squats"]],
+  [["run", "5 Min", "Warm Up"], ["press", "4 Rounds", "Press"], ["clock", "45 Sec", "Rest"], ["jump", "3 Rounds", "Hops"]],
+  [["run", "8 Min", "Warm Up"], ["pullup", "5 Rounds", "Pull Ups"], ["press", "5 Rounds", "Press"], ["squat", "5 Rounds", "Squats"]]
 ];
 
 function renderRoadmap(list, index, extraRounds = 0, extraRest = 0) {

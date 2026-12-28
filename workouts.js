@@ -2,7 +2,7 @@ const rows = document.getElementById("rows");
 const segments = [...document.querySelectorAll(".segments button")];
 let selected = 0;
 
-function showRows(group, direction) {
+function showRows(group, direction, wait = 0) {
   const list = WORKOUTS.filter((w) => group === "all" || w.group === group);
   document.getElementById("count").textContent = `${list.length} plans ready for you`;
 
@@ -26,7 +26,7 @@ function showRows(group, direction) {
   [...rows.children].forEach((row, i) => {
     row.animate(
       [{ transform: `translateX(${110 * direction}%)`, opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 460, delay: i * 75, easing: "cubic-bezier(0.3, 1.1, 0.4, 1)", fill: "backwards" }
+      { duration: 460, delay: wait + i * 75, easing: "cubic-bezier(0.3, 1.1, 0.4, 1)", fill: "backwards" }
     );
   });
 }
@@ -52,4 +52,8 @@ function openRow(row) {
 rows.addEventListener("click", (e) => openRow(e.target.closest("tr")));
 rows.addEventListener("keydown", (e) => { if (e.key === "Enter") openRow(e.target.closest("tr")); });
 
-showRows("all", 0);
+/* on arrival the rows slide in one after another, like the home plan cards */
+showRows("all", 1, 250);
+addEventListener("pageshow", (e) => {
+  if (e.persisted) showRows(segments[selected].dataset.group, 1, 250);
+});

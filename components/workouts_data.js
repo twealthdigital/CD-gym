@@ -7,5 +7,15 @@ const WORKOUTS = [
   { group: "lower", tag: "Power", title: "Leg Power Workout", time: "25 Minutes", image: "assets/card_legs.webp", hero: "assets/detail_legs.webp", kcal: 260,
     text: "Squats, Lunges And Jumps For Stronger, Explosive Legs." },
   { group: "lower", tag: "Agility", title: "Speed Agility Drill", time: "15 Minutes", image: "assets/card_agility.webp", hero: "assets/detail_agility.webp", kcal: 150,
-    text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." }
+    text: "Sprints And Quick Cuts To Sharpen Speed And Footwork." },
+  { group: "lower", tag: "Speed", title: "Sprint Charge", time: "12 Minutes", image: "assets/detail_sprint.webp", hero: "assets/detail_sprint.webp", kcal: 170,
+    text: "Short Explosive Sprints To Build Speed And Stamina." },
+  { group: "full", tag: "Core", title: "Thunder Core Workout", time: "18 Minutes", image: "assets/detail_core.webp", hero: "assets/detail_core.webp", kcal: 190,
+    text: "Planks, Twists And Carries For A Rock Solid Middle." },
+  { group: "lower", tag: "Explosive", title: "Ground Slam Jumps", time: "20 Minutes", image: "assets/detail_slam.webp", hero: "assets/detail_slam.webp", kcal: 240,
+    text: "Jump Squats And Hops That Put Power Into Your Legs." },
+  { group: "full", tag: "Combat", title: "Power Punch Circuit", time: "22 Minutes", image: "assets/detail_punch.webp", hero: "assets/detail_punch.webp", kcal: 230,
+    text: "Fast Punches And Presses For Arms, Shoulders And Cardio." },
+  { group: "full", tag: "Extreme", title: "Final Form Challenge", time: "45 Minutes", image: "assets/detail_final.webp", hero: "assets/detail_final.webp", kcal: 420,
+    text: "Every Muscle, Heavy Rounds, Short Rest. No Excuses." }
 ];

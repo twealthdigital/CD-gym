@@ -124,6 +124,31 @@ td { padding: 12px 0; font-size: 13px; font-weight: 700; text-align: right; }
   object-fit: cover;
 }
 
+/* See More: home moves out to the left while this screen slides in */
+html:active-view-transition-type(slide)::view-transition-old(root),
+html:active-view-transition-type(slide)::view-transition-new(root) {
+  animation: 0.5s cubic-bezier(0.65, 0, 0.25, 1) both;
+  mix-blend-mode: normal;
+}
+html:active-view-transition-type(slide)::view-transition-old(root) { animation-name: slide_out; }
+html:active-view-transition-type(slide)::view-transition-new(root) { animation-name: slide_in; }
+
+@keyframes slide_out { to { transform: translateX(-100%); } }
+@keyframes slide_in { from { transform: translateX(100%); } }
+
+/* same drop-in as the home screen */
+.entering :is(.title .hero, .title p, .segments, .sheet_card) {
+  animation: fall_in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.entering .title p { animation-delay: 0.06s; }
+.entering .segments { animation-delay: 0.12s; }
+.entering .sheet_card { animation-delay: 0.18s; }
+
+@keyframes fall_in { from { opacity: 0; transform: translateY(-28px); } }
+
 @media (prefers-reduced-motion: reduce) {
   .segment_drop { transition: none; }
+  .entering :is(.title .hero, .title p, .segments, .sheet_card) { animation: none; }
+  html:active-view-transition-type(slide)::view-transition-old(root),
+  html:active-view-transition-type(slide)::view-transition-new(root) { animation: none; }
 }

@@ -1,4 +1,7 @@
 document.querySelector(".see_more").addEventListener("click", () => {
+  /* no card picture flies across; the whole plans screen slides in instead */
+  document.querySelectorAll(".workout img").forEach((img) => { img.style.viewTransitionName = ""; });
+  sessionStorage.setItem("slideIn", "1");
   window.location.href = "workouts.html";
 });
 
